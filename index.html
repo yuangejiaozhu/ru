@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱如的晋</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a1a2e'/%3E%3Cpath d='M18 42c14-2 24-10 28-24' stroke='%23d4752b' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M24 22c8 0 10 7 6 12' stroke='%23f5e8d8' stroke-width='4' fill='none' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=ZCOOL+XiaoWei&family=Long+Cang&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SVG Filters -->
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <filter id="noise">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feBlend in="SourceGraphic" mode="multiply"/>
+  </filter>
+  <filter id="smoke-blur">
+    <feGaussianBlur stdDeviation="8 8"/>
+  </filter>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="4" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</svg>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loading-smoke"></div>
+  <div class="loading-text">爱如的晋</div>
+</div>
+
+<!-- Navigation -->
+<nav id="nav-bar">
+  <button class="nav-btn active" data-page="home" aria-label="首页">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>首页</span>
+  </button>
+  <button class="nav-btn" data-page="calendar" aria-label="日历">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01"/></svg>
+    <span>日历</span>
+  </button>
+  <button class="nav-btn" data-page="letter" aria-label="信件">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    <span>信件</span>
+  </button>
+</nav>
+
+<!-- Page: Home -->
+<section id="page-home" class="page active">
+  <div class="page-header">
+    <h1 class="site-title">爱如的晋</h1>
+    <p class="couple-text">李佳晋 <span class="heart-symbol">×</span> 李新如</p>
+    <div class="day-counter">
+      <span class="counter-label">认识的第</span>
+      <span class="counter-number" id="counter-days">0</span>
+      <span class="counter-unit">天</span>
+    </div>
+    <div class="counter-time" id="counter-time">00:00:00</div>
+    <p class="date-text">2025.1.14</p>
+  </div>
+  <div class="sphere-wrapper" id="sphere-wrapper">
+    <div class="sphere-container" id="sphere-container">
+      <div class="sphere-axis" id="sphere-axis">
+        <!-- Photo tiles injected by JS -->
+      </div>
+    </div>
+    <div class="sphere-hint">拖动旋转 · 双指/滚轮缩放 · 点击照片</div>
+  </div>
+</section>
+
+<section id="page-calendar" class="page">
+  <div class="page-header">
+    <h2 class="section-title">小日历</h2>
+    <p class="section-subtitle">把重要日子藏在格子里</p>
+  </div>
+  <div class="calendar-shell">
+    <section class="calendar-card calendar-board-card">
+      <div class="calendar-reference" aria-label="日历颜色说明">
+        <span class="reference-item"><i class="reference-dot birthday"></i>如如的生日</span>
+        <span class="reference-item"><i class="reference-dot period"></i>来姨妈</span>
+      </div>
+      <p id="cycle-summary" class="cycle-summary"></p>
+      <div class="month-bar">
+        <button id="prev-month" class="month-btn" type="button" aria-label="上个月">‹</button>
+        <h3 id="month-title" class="month-title"></h3>
+        <button id="next-month" class="month-btn" type="button" aria-label="下个月">›</button>
+      </div>
+      <div class="weekday-grid" aria-hidden="true">
+        <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+      </div>
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </section>
+  </div>
+</section>
+
+<!-- Page: Letter -->
+<section id="page-letter" class="page">
+  <div class="page-header">
+    <h2 class="section-title">给你的信</h2>
+    <p class="section-subtitle">点一支烟，慢慢读</p>
+  </div>
+  <div class="letter-stage" id="letter-stage">
+    <!-- Lighter -->
+    <div class="lighter-wrapper" id="lighter-wrapper">
+      <div class="lighter" id="lighter">
+        <div class="lighter-body">
+          <div class="lighter-cap"></div>
+          <div class="lighter-grill"></div>
+          <div class="lighter-button" id="lighter-btn"></div>
+        </div>
+        <div class="lighter-flame-container" id="flame-container">
+          <canvas id="flame-canvas"></canvas>
+        </div>
+      </div>
+      <p class="lighter-hint" id="lighter-hint">点击打火机</p>
+    </div>
+    <!-- Paper Overlay -->
+    <div class="letter-paper" id="letter-paper">
+      <canvas id="burn-canvas"></canvas>
+      <div class="letter-content" id="letter-content">
+        <div class="letter-inner">
+          <p class="letter-salutation">亲爱的新如：</p>
+
+          <p>一开始从小红书认识你，就发现你这小妹妹挺有魅力的。然后就加了你微信跟你聊天，一开始我们就聊聊聊，你那时还装高冷小妹妹，结果是甜妹一个，但是容易生气，嘿嘿。</p>
+
+          <p>那个时候你说要cos涂山红红来找我，我心里真的很开心。我们有说有笑，但我看得出你的难受——天天被没收手机，没人疼爱。记得那时只有去外婆家你才能给我打电话，我每次都是下午在床上跟你打的。但是到了晚上又不能聊了，又要上交手机了。</p>
+
+          <p>日子一天一天过去，我们却分开了。那个时候我每天翻着我们的聊天记录，一遍一遍地回忆，心很痛但是就是很喜欢你，嘿嘿嘿。</p>
+
+          <p>也到你去那个学校的年纪了。有一次你说你不想活了，我直接好怕好担心，跑去快手找完了你的朋友……呜呜呜，我真的很害怕，我的如就只有一只。后来你还是把我删了，但那个时候我想，只要没有那个念头就好了。</p>
+
+          <p>到今年我就一直来找你，嘿嘿嘿，没办法，我太想你了。</p>
+
+          <p>咱俩就像钢琴，你是黑键我是白键，你的出现弥补了我旋律的缺陷。你陪了我整个实习，我不开心的时候有你在，我快乐的时候有你在。我想抱抱，也只想抱你。就感觉你是暖暖的，晋晋很喜欢。</p>
+
+          <p>我的未来都指向你，未来请多指教。</p>
+
+          <p>今天是咱俩认识的第520天，晋晋超级开心嘿嘿嘿。我从喜欢你变成爱你，嘿嘿嘿，摸摸头。</p>
+
+          <p class="letter-sign">李佳晋</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <button class="lightbox-close" id="lightbox-close">&times;</button>
+  <button class="lightbox-prev" id="lightbox-prev">‹</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+  <button class="lightbox-next" id="lightbox-next">›</button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
